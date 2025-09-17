@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IS471 - Ethics in Information Technology</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: white;
+            color: black;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Left Navigation */
+        .sidebar {
+            width: 280px;
+            background-color: #008080;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h2 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            text-align: center;
+            border-bottom: 2px solid white;
+            padding-bottom: 10px;
+        }
+
+        .nav-item {
+            margin-bottom: 8px;
+            cursor: pointer;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255,255,255,0.2);
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background-color: black;
+            color: white;
+        }
+
+        .nav-item small {
+            display: block;
+            opacity: 0.8;
+            font-size: 0.8em;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 30px;
+            flex: 1;
+            background-color: white;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #008080;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #008080;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: black;
+            margin: 20px 0 15px 0;
+            background-color: #f0f8f8;
+            padding: 10px;
+            border-left: 4px solid #008080;
+        }
+
+        .module-card {
+            background-color: white;
+            border: 2px solid #008080;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .module-header {
+            background-color: #008080;
+            color: white;
+            padding: 15px;
+            margin: -20px -20px 15px -20px;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .module-title {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .module-dates {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .readings-section, .assignments-section {
+            margin-top: 15px;
+        }
+
+        .readings-section h4, .assignments-section h4 {
+            color: #008080;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .reading-item, .assignment-item {
+            background-color: #f9f9f9;
+            padding: 10px;
+            margin: 8px 0;
+            border-left: 3px solid #008080;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .video-link {
+            color: #008080;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .video-link:hover {
+            color: black;
+            text-decoration: underline;
+        }
+
+        .book-info {
+            background-color: black;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .book-info h4 {
+            color: #008080;
+            margin-bottom: 10px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #008080;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(0,128,128,0.3);
+        }
+
+        .progress-bar {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            background-color: #008080;
+            height: 20px;
+            width: 0%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8em;
+        }
+
+        .highlight {
+            background-color: yellow;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left Sidebar Navigation -->
+        <nav class="sidebar">
+            <h2>IS471 Course Navigation</h2>
+            
+            <div class="nav-item" onclick="showSection('overview')">
+                Course Overview
+                <small>Course info & requirements</small>
+            </div>
+            
+            <div class="nav-item" onclick="showSection('module1')">
+                Module 1: Ethics Overview
+                <small>04/07 - 04/13</small>
+            </div>
+            
+            <div class="nav-item" onclick="showSection('module2')">
+                Module 2: IT Workers & Users
+                <small>04/14 - 04/20</small>
+            </div>
+            
+            <div class="nav-item" onclick="showSection('module3')">
+                Module 3: Computer Crime
+                <small>04/21 - 04/27</small>
+            </div>
+            
+            <div class="nav-item" onclick="showSection('module4')">
+                Module 4: Privacy
+                <small>04/28 - 05/04</small>
+            </div>
+            
+            <div class="nav-item" onclick="showSection('module5')">
+                Module 5: Freedom of Expression
+                <small>05/05 - 05/11</small>
+            </div>
+            
+            <div class="nav-item" onclick="showSection('module6')">
+                Module 6: Intellectual Property
+                <small>05/12 - 05/18</small>
+            </div>
+            
+            <div class="nav-item" onclick="showSection('module7')">
+                Module 7: Software Development
+                <small>05/19 - 05/25</small>
+            </div>
+            
+            <div class="nav-item" onclick="showSection('module8')">
+                Module 8: IT Impact
+                <small>05/26 - 06/01</small>
+            </div>
+            
+            <div class="nav-item" onclick="showSection('module9')">
+                Module 9: Social Networking
+                <small>06/02 - 06/08</small>
+            </div>
+            
+            <div class="nav-item" onclick="showSection('module10')">
+                Module 10: IT Organizations
+                <small>06/09 - 06/15</small>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar">0%</div>
+                </div>
+                <small style="opacity: 0.8;">Course Progress</small>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <input type="text" class="search-box" placeholder="Search course content..." onkeyup="searchContent(this.value)">
+
+            <!-- Course Overview Section -->
+            <section id="overview" class="content-section active">
+                <h1>IS471 - Ethics in Information Technology</h1>
+                
+                <div class="book-info">
+                    <h4>Required Textbooks & Resources</h4>
+                    <p><strong>Reynolds, G. W. (2019).</strong> Ethics in Information Technology (6th ed.). Boston, MA: Cengage Learning. (ISBN: 9781337677639)</p>
+                    <p><strong>Maurer, P.J., and Skoudis, E.</strong> The Code of Honor: Embracing ethics in cybersecurity, Danvers, MA, Wiley, ISBN 9781394275885</p>
+                    <p><strong>Additional Resources:</strong> Ncyate.net McCumber cube and CIA triad</p>
+                </div>
+
+                <h3>Course Structure</h3>
+                <p>This course consists of 10 modules covering fundamental topics in IT ethics, from basic ethical frameworks to specific applications in cybersecurity, privacy, and professional conduct.</p>
+
+                <h3>Assessment Types</h3>
+                <div class="assignment-item">
+                    <strong>IWA:</strong> Instructor Weekly Assignment
+                </div>
+                <div class="assignment-item">
+                    <strong>CD:</strong> Concept Debate
+                </div>
+                <div class="assignment-item">
+                    <strong>VL:</strong> Virtual Lab
+                </div>
+                <div class="assignment-item">
+                    <strong>KC:</strong> Knowledge Check
+                </div>
+                <div class="assignment-item">
+                    <strong>TP:</strong> Team Project
+                </div>
+            </section>
+
+            <!-- Module 1 -->
+            <section id="module1" class="content-section">
+                <div class="module-card">
+                    <div class="module-header">
+                        <div class="module-title">Module 1: An Overview of Ethics</div>
+                        <div class="module-dates">April 7-13, 2025</div>
+                    </div>
+                    
+                    <div class="readings-section">
+                        <h4>📚 Required Readings</h4>
+                        <div class="reading-item">Reynolds, Chapter 1</div>
+                        <div class="reading-item">Maurer & Skoudis, Chapter 1</div>
+                        <div class="reading-item">
+                            <a href="#" class="video-link">Edmans, A., The social responsibility of business</a> - TEDx London Business School 2015 (17:26)
+                        </div>
+                    </div>
+                    
+                    <div class="assignments-section">
+                        <h4>📝 Assignments</h4>
+                        <div class="assignment-item">1. Student Introductory Assignment</div>
+                        <div class="assignment-item">2. Instructor Weekly Assignment (IWA)</div>
+                        <div class="assignment-item">3. Concept Debate (CD)</div>
+                        <div class="assignment-item">4. Knowledge Check (KC)</div>
+                        <div class="assignment-item">5. Team Project Proposal (TP) Announcement</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Module 2 -->
+            <section id="module2" class="content-section">
+                <div class="module-card">
+                    <div class="module-header">
+                        <div class="module-title">Module 2: Ethics for IT Workers and IT Users</div>
+                        <div class="module-dates">April 14-20, 2025</div>
+                    </div>
+                    
+                    <div class="readings-section">
+                        <h4>📚 Required Readings</h4>
+                        <div class="reading-item">Reynolds, Chapter 2</div>
+                        <div class="reading-item">Maurer & Skoudis, Chapters 2 & 3</div>
+                        <div class="reading-item">
+                            <a href="#" class="video-link">Bednorz, D., Online piracy is illegal, but is it wrong?</a> - TEDx Talk
+                        </div>
+                    </div>
+                    
+                    <div class="assignments-section">
+                        <h4>📝 Assignments</h4>
+                        <div class="assignment-item">1. Instructor Weekly Assignment (IWA)</div>
+                        <div class="assignment-item">2. Concept Debate (CD)</div>
+                        <div class="assignment-item">3. Virtual Lab (VL)</div>
+                        <div class="assignment-item">4. Knowledge Check (KC)</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Module 3 -->
+            <section id="module3" class="content-section">
+                <div class="module-card">
+                    <div class="module-header">
+                        <div class="module-title">Module 3: Computer and Internet Crime</div>
+                        <div class="module-dates">April 21-27, 2025</div>
+                    </div>
+                    
+                    <div class="readings-section">
+                        <h4>📚 Required Readings</h4>
+                        <div class="reading-item">Reynolds, Chapter 3 (Cybercrime)</div>
+                        <div class="reading-item">Maurer & Skoudis, Chapter 7 - Practicing Cyber Kung Fu</div>
+                        <div class="reading-item">
+                            <a href="https://www.youtube.com/watch?v=kFDaG9pAA1w" class="video-link" target="_blank">
+                                Pullen, R., How clicking a single link can cost millions
+                            </a> - TED Talk (14:20)
+                        </div>
+                    </div>
+                    
+                    <div class="assignments-section">
+                        <h4>📝 Assignments</h4>
+                        <div class="assignment-item">1. Instructor Weekly Assignment (IWA)</div>
+                        <div class="assignment-item">2. Concept Debate (CD)</div>
+                        <div class="assignment-item">3. Virtual Lab (VL)</div>
+                        <div class="assignment-item">4. Knowledge Check (KC)</div>
+                        <div class="assignment-item">5. Team Project Proposal Submission</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Module 4 -->
+            <section id="module4" class="content-section">
+                <div class="module-card">
+                    <div class="module-header">
+                        <div class="module-title">Module 4: Privacy</div>
+                        <div class="module-dates">April 28 - May 4, 2025</div>
+                    </div>
+                    
+                    <div class="readings-section">
+                        <h4>📚 Required Readings</h4>
+                        <div class="reading-item">Reynolds, Chapter 4</div>
+                        <div class="reading-item">Maurer & Skoudis, Chapter 9</div>
+                        <div class="reading-item">
+                            <a href="https://youtu.be/vgoX_m6Mkko" class="video-link" target="_blank">
+                                Elovici, Y., How dangerous are IOT devices?
+                            </a> - TEDx Talks 2018
+                        </div>
+                    </div>
+                    
+                    <div class="assignments-section">
+                        <h4>📝 Assignments</h4>
+                        <div class="assignment-item">1. Instructor Weekly Assignment (IWA)</div>
+                        <div class="assignment-item">2. Concept Debate (CD)</div>
+                        <div class="assignment-item">3. Virtual Lab (VL)</div>
+                        <div class="assignment-item">4. Knowledge Check (KC)</div>
+                        <div class="assignment-item">5. Team Project Progress Announcement</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Module 5 -->
+            <section id="module5" class="content-section">
+                <div class="module-card">
+                    <div class="module-header">
+                        <div class="module-title">Module 5: Freedom of Expression</div>
+                        <div class="module-dates">May 5-11, 2025</div>
+                    </div>
+                    
+                    <div class="readings-section">
+                        <h4>📚 Required Readings</h4>
+                        <div class="reading-item">Reynolds, Chapter 5</div>
+                        <div class="reading-item">Maurer & Skoudis, Chapter 5</div>
+                        <div class="reading-item">
+                            <a href="https://youtu.be/B5StFmADsmI" class="video-link" target="_blank">
+                                Bloomberg: China's vision of a censored internet is spreading (2019)
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="assignments-section">
+                        <h4>📝 Assignments</h4>
+                        <div class="assignment-item">1. Instructor Weekly Assignment (IWA)</div>
+                        <div class="assignment-item">2. Concept Debate (CD)</div>
+                        <div class="assignment-item">3. Virtual Lab (VL)</div>
+                        <div class="assignment-item">4. Knowledge Check (KC)</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Module 6 -->
+            <section id="module6" class="content-section">
+                <div class="module-card">
+                    <div class="module-header">
+                        <div class="module-title">Module 6: Intellectual Property</div>
+                        <div class="module-dates">May 12-18, 2025</div>
+                    </div>
+                    
+                    <div class="readings-section">
+                        <h4>📚 Required Readings</h4>
+                        <div class="reading-item">Reynolds, Chapter 6</div>
+                        <div class="reading-item">Maurer & Skoudis, Chapter 8</div>
+                        <div class="reading-item">
+                            <a href="https://youtu.be/lO1qciS1Ho0" class="video-link" target="_blank">
+                                PyCon 2019: Hayley Denbraver - Engineering Ethics and Open Source Software
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="assignments-section">
+                        <h4>📝 Assignments</h4>
+                        <div class="assignment-item">1. Instructor Weekly Assignment (IWA)</div>
+                        <div class="assignment-item">2. Concept Debate (CD)</div>
+                        <div class="assignment-item">3. Virtual Lab (VL)</div>
+                        <div class="assignment-item">4. Knowledge Check (KC)</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Module 7 -->
+            <section id="module7" class="content-section">
+                <div class="module-card">
+                    <div class="module-header">
+                        <div class="module-title">Module 7: Software Development</div>
+                        <div class="module-dates">May 19-25, 2025</div>
+                    </div>
+                    
+                    <div class="readings-section">
+                        <h4>📚 Required Readings</h4>
+                        <div class="reading-item">Reynolds, Chapter 7</div>
+                        <div class="reading-item">Maurer & Skoudis, Chapter 4</div>
+                        <div class="reading-item">
+                            <a href="https://www.youtube.com/watch?v=bwfW7_56dqU&t=119s" class="video-link" target="_blank">
+                                Vscrum Team: Why Agile Approach? Difference between Iterative, Incremental, and Agile
+                            </a> (6:32)
+                        </div>
+                        <div class="reading-item">
+                            <a href="https://www.youtube.com/watch?v=e2i1iADw7A0" class="video-link" target="_blank">
+                                Smith, T., Kelley International Cyberfocus: Discussion on bias and representation in AI with Timnit Gebru (2019)
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="assignments-section">
+                        <h4>📝 Assignments</h4>
+                        <div class="assignment-item">1. Instructor Weekly Assignment (IWA)</div>
+                        <div class="assignment-item">2. Concept Debate (CD)</div>
+                        <div class="assignment-item">3. Knowledge Check (KC)</div>
+                        <div class="assignment-item">4. Research Paper Announcement</div>
+                        <div class="assignment-item">5. Team Project Progress Submission</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Module 8 -->
+            <section id="module8" class="content-section">
+                <div class="module-card">
+                    <div class="module-header">
+                        <div class="module-title">Module 8: The Impact of IT on Productivity and Quality of Life</div>
+                        <div class="module-dates">May 26 - June 1, 2025</div>
+                        <div style="font-size: 0.9em; margin-top: 5px; opacity: 0.9;">⚠️ May 27: Memorial Day (US Holiday)</div>
+                    </div>
+                    
+                    <div class="readings-section">
+                        <h4>📚 Required Readings</h4>
+                        <div class="reading-item">Reynolds, Chapter 8</div>
+                        <div class="reading-item">
+                            <a href="https://www.youtube.com/watch?v=PWCtoVt1CJM" class="video-link" target="_blank">
+                                Gebru, T., How to stop artificial intelligence from marginalizing communities?
+                            </a>
+                        </div>
+                        <div class="reading-item">
+                            <a href="https://www.youtube.com/watch?v=k7RIBtVsKbM" class="video-link" target="_blank">
+                                Healthcare Triage: Telemedicine Can Improve Care, Especially for Underserved Patients (2017)
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="assignments-section">
+                        <h4>📝 Assignments</h4>
+                        <div class="assignment-item">1. Instructor Weekly Assignment (IWA)</div>
+                        <div class="assignment-item">2. Concept Debate (CD)</div>
+                        <div class="assignment-item">3. Knowledge Check (KC)</div>
+                        <div class="assignment-item">4. Team Project Final Report Announcement</div>
+                        <div class="assignment-item">5. Team Project Presentation Announcement</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Module 9 -->
+            <section id="module9" class="content-section">
+                <div class="module-card">
+                    <div class="module-header">
+                        <div class="module-title">Module 9: Social Networking</div>
+                        <div class="module-dates">June 2-8, 2025</div>
+                    </div>
+                    
+                    <div class="readings-section">
+                        <h4>📚 Required Readings</h4>
+                        <div class="reading-item">Reynolds, Chapter 9</div>
+                        <div class="reading-item">
+                            <a href="https://youtu.be/MX_LhCNgUc8" class="video-link" target="_blank">
+                                The Federalist Society (2018): Right to Tweet? Social Media & Employment Law
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="assignments-section">
+                        <h4>📝 Assignments</h4>
+                        <div class="assignment-item">1. Instructor Weekly Assignment (IWA)</div>
+                        <div class="assignment-item">2. Concept Debate (CD)</div>
+                        <div class="assignment-item">3. Knowledge Check (KC)</div>
+                        <div class="assignment-item">4. Research Paper Submission</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Module 10 -->
+            <section id="module10" class="content-section">
+                <div class="module-card">
+                    <div class="module-header">
+                        <div class="module-title">Module 10: Ethics of IT Organizations</div>
+                        <div class="module-dates">June 9-15, 2025</div>
+                    </div>
+                    
+                    <div class="readings-section">
+                        <h4>📚 Required Readings</h4>
+                        <div class="reading-item">Reynolds, Chapter 10</div>
+                        <div class="reading-item">Maurer & Skoudis, Chapter 6</div>
+                        <div class="reading-item">
+                            <a href="https://www.youtube.com/watch?v=fWqpPsMXVsI" class="video-link" target="_blank">
+                                VICE News: AI Ethics Researcher Timnit Gebru's Firing Doesn't Look Good For Google
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="assignments-section">
+                        <h4>📝 Assignments</h4>
+                        <div class="assignment-item">1. Instructor Weekly Assignment (IWA)</div>
+                        <div class="assignment-item">2. Concept Debate (CD)</div>
+                        <div class="assignment-item">3. Knowledge Check (KC)</div>
+                        <div class="assignment-item">4. Team Project Final Report Submission</div>
+                        <div class="assignment-item">5. Team Project Presentation Submission</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        let completedModules = JSON.parse(localStorage.getItem('completedModules') || '[]');
+
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all nav items
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked nav item
+            event.target.classList.add('active');
+            
+            // Update progress if it's a module
+            if (sectionId.startsWith('module')) {
+                updateProgress(sectionId);
+            }
+        }
+
+        function updateProgress(moduleId) {
+            if (!completedModules.includes(moduleId)) {
+                completedModules.push(moduleId);
+                localStorage.setItem('completedModules', JSON.stringify(completedModules));
+            }
+            
+            const totalModules = 10;
+            const completedCount = completedModules.length;
+            const percentage = Math.round((completedCount / totalModules) * 100);
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '%';
+        }
+
+        function searchContent(searchTerm) {
+            const sections = document.querySelectorAll('.content-section');
+            searchTerm = searchTerm.toLowerCase();
+            
+            sections.forEach(section => {
+                const content = section.textContent.toLowerCase();
+                const elements = section.querySelectorAll('*');
+                
+                // Remove existing highlights
+                elements.forEach(el => {
+                    if (el.classList.contains('highlight')) {
+                        el.outerHTML = el.textContent;
+                    }
+                });
+                
+                if (searchTerm && content.includes(searchTerm)) {
+                    // Highlight matching text
+                    const walker = document.createTreeWalker(
+                        section,
+                        NodeFilter.SHOW_TEXT,
+                        null,
+                        false
+                    );
+                    
+                    const textNodes = [];
+                    let node;
+                    while (node = walker.nextNode()) {
+                        textNodes.push(node);
+                    }
+                    
+                    textNodes.forEach(textNode => {
+                        if (textNode.textContent.toLowerCase().includes(searchTerm)) {
+                            const parent = textNode.parentElement;
+                            const highlightedText = textNode.textContent.replace(
+                                new RegExp(searchTerm, 'gi'),
+                                match => `<span class="highlight">${match}</span>`
+                            );
+                            parent.innerHTML = parent.innerHTML.replace(
+                                textNode.textContent,
+                                highlightedText
+                            );
+                        }
+                    });
+                }
+            });
+        }
+
+        // Initialize progress on page load
+        window.onload = function() {
+            const totalModules = 10;
+            const completedCount = completedModules.length;
+            const percentage = Math.round((completedCount / totalModules) * 100);
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '%';
+        };
+
+        // Add click handlers for assignment completion
+        document.addEventListener('click', function(e) {
+            if (e
